@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>RaceBox Web PRO — GPS Drag Timer</title>
+
+  <!-- STYLE -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#071024">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+
+<body>
+<main class="app">
+
+  <!-- ====================== -->
+  <!-- HEADER -->
+  <!-- ====================== -->
+  <header class="topbar">
+    <div class="brand">
+      RaceBox Web <span class="pro">PRO</span>
+    </div>
+
+    <div class="modes">
+      <select id="modeSelect">
+        <option value="201">201 m (1/8 mile)</option>
+        <option value="402">402 m (1/4 mile)</option>
+        <option value="0-100">0→100 km/h</option>
+        <option value="0-140">0→140 km/h</option>
+        <option value="60-100">60→100 km/h (rolling)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ====================== -->
+  <!-- VIRTUAL STARTING TREE -->
+  <!-- ====================== -->
+  <section class="starting-tree">
+    <div class="tree-light y" id="y1"></div>
+    <div class="tree-light y" id="y2"></div>
+    <div class="tree-light y" id="y3"></div>
+    <div class="tree-light g" id="g"></div>
+  </section>
+
+  <!-- ====================== -->
+  <!-- MAIN DISPLAY -->
+  <!-- ====================== -->
+  <section class="display">
+
+    <div class="left-panel">
+      <div class="big-speed" id="speedDisplay">0.0</div>
+      <div class="unit">km/h</div>
+
+      <div class="small-row">
+        <div>
+          <strong>Distance</strong>
+          <div id="distance">0.00 m</div>
+        </div>
+
+        <div>
+          <strong>Time</strong>
+          <div id="time">0.000 s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="meters">
+        <div class="meter"><small>Peak</small><div id="peak">— km/h</div></div>
+        <div class="meter"><small>Avg</small><div id="avg">— km/h</div></div>
+        <div class="meter"><small>GPS</small><div id="accuracy">— m</div></div>
+      </div>
+
+      <canvas id="speedGraph" width="340" height="180"></canvas>
+    </div>
+  </section>
+
+  <!-- ====================== -->
+  <!-- CONTROLS -->
+  <!-- ====================== -->
+  <section class="controls">
+    <button id="armBtn" class="btn primary">ARM</button>
+    <button id="stopBtn" class="btn">STOP</button>
+    <button id="resetBtn" class="btn">RESET</button>
+    <button id="saveBtn" class="btn">SAVE RUN</button>
+    <button id="exportBtn" class="btn">EXPORT CSV</button>
+    <button id="exportRawBtn" class="btn">RAW JSON</button>
+  </section>
+
+  <!-- ====================== -->
+  <!-- STATUS BAR -->
+  <!-- ====================== -->
+  <section class="statusbar" id="status">
+    Status: idle
+  </section>
+
+  <!-- ====================== -->
+  <!-- HISTORY -->
+  <!-- ====================== -->
+  <section class="history">
+    <h3>History</h3>
+
+    <table id="historyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Mode</th>
+          <th>Start</th>
+          <th>Time (s)</th>
+          <th>Distance</th>
+          <th>Peak</th>
+          <th>RT</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    RaceBox Web PRO — Virtual Tree • Reaction Time • Wake Lock • Raw Logger • PWA Ready
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
